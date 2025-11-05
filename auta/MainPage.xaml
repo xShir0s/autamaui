@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="auta.MainPage"
+             Shell.NavBarIsVisible="False"
+             >
+
+    <ScrollView >
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="5"
+            BackgroundColor="#E8F5E9"
+            >
+
+
+            <Image x:Name="Car" Source="szary.png" WidthRequest="400"/>
+            <Label Text="Konfigurator Wypozarzenia" HorizontalOptions="Center" FontSize="20" FontAttributes="Bold" TextColor="White" BackgroundColor="#1B5E20" WidthRequest="400" HorizontalTextAlignment="Center" Padding="5" />
+            <Label Text="Wybierz kolor lakieru" HorizontalTextAlignment="Center" FontSize="15" TextColor="#1B5E20"/>
+            <Picker x:Name="Colorpicker" WidthRequest="120" HeightRequest="30" SelectedIndexChanged="handlePicker" SelectedIndex="2" >
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>czerwony</x:String>
+                        <x:String>granatowy</x:String>
+                        <x:String>szary</x:String>
+                        <x:String>zielony</x:String>
+                        <x:String>zolty</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <BoxView BackgroundColor="LightGray" HeightRequest="1"/>
+            <Label Text="Felgi" HorizontalTextAlignment="Center" FontSize="15" TextColor="#1B5E20"/>
+            <HorizontalStackLayout HorizontalOptions="Center" BackgroundColor="#9AEB9A" Padding="10,10,0,0">
+                <RadioButton x:Name="Stal" CheckedChanged="handleCheckbox" />
+                <Label VerticalOptions="Center" Padding="0,0,50,10" Text="Stalowe"/>
+                <RadioButton x:Name="Aluminium"  CheckedChanged="handleCheckbox" Padding="0,0,0,0"/>
+                <Label VerticalOptions="Center" Padding="0,0,20,10" Text="Aluminiowe"/>
+            </HorizontalStackLayout>
+            <Label Text="Wybierz dodatkowe wyposażenie" HorizontalTextAlignment="Center" FontSize="15" TextColor="#1B5E20"/>
+            <HorizontalStackLayout>
+                <CheckBox x:Name="ParksensorsCheckbox" CheckedChanged="handleCheckboxPark"/>
+                <Label Padding="0,12,0,0"  Text="Czujniki Parkowania"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <CheckBox x:Name="ClimatronicCheckbox" CheckedChanged="handleCheckboxClima"/>
+                <Label Padding="0,12,0,0" Text="Climatronic"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <CheckBox x:Name="NavigationCheckbox" CheckedChanged="handleCheckboxNavi"/>
+                <Label Padding="0,12,0,0" Text="Nawgiacja"/>
+            </HorizontalStackLayout>
+            <BoxView BackgroundColor="LightGray" HeightRequest="1"/>
+            <Label Text="Wycena" HorizontalTextAlignment="Center" FontSize="15" TextColor="#1B5E20"/>
+            <Label Text="Cena bazowa: 75000" HorizontalOptions="End"/>
+            <Label Text="Lakier: 9000" IsVisible="False" x:Name="Paint" HorizontalOptions="End"/>
+            <Label Text="Felgi Aluminiowe: 7000" IsVisible="False" x:Name="Rims" HorizontalOptions="End"/>
+            <Label Text="Climatronic: 8500" IsVisible="False" x:Name="Climatronic" HorizontalOptions="End"/>
+            <Label Text="Czujniki parkowania: 6500" IsVisible="false" x:Name="Parksensor" HorizontalOptions="End"/>
+            <Label Text="Nawigacja: 5000" IsVisible="false" x:Name="Navigation" HorizontalOptions="End"/>
+            <Label Text="Cena Razem: 75000" x:Name="Totalprice" HorizontalOptions="End"/>
+        </VerticalStackLayout>
+    </ScrollView>
+            
+</ContentPage>
